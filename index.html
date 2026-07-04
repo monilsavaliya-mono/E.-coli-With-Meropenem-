@@ -56,6 +56,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:14px
 .links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
 .lnk{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:4px;border:1px solid;text-decoration:none;color:var(--ac);opacity:.85;transition:opacity .12s}
 .lnk:hover{opacity:1}
+.caveat{font-size:11px;color:#EF9F27;margin-top:8px;padding:6px 10px;border-left:2px solid #EF9F27;background:rgba(239,159,39,.08);border-radius:0 4px 4px 0}
 
 .hidden{display:none!important}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.psym{font-size:1.35rem}}
@@ -261,6 +262,103 @@ const DATA=[
     ],
     math:'HJB equation → Cole-Hopf transform → Z-function\nOptimal k†ᵢⱼ = k⁰ᵢⱼ · (Zⱼ / Zᵢ)\nCost = KL-divergence from reference rates k⁰',
     color:'#888780'
+  },
+  {
+    sym:'Y_S', name:'Susceptible yield coefficient', val:'1.0 × 10⁹ cells/mg glucose',
+    tags:['Biology'], ref:'Shiloach & Fass, 2005 · Raetz, 1996 (general microbial-physiology estimates)',
+    src:'Y_x/s ≈ 0.5 g biomass/g glucose (aerobic E. coli) combined with ~100–1000 fg dry weight per cell; both figures encountered via secondary characterization, not independently fetched from the primary sources',
+    cite:{
+      au:'Shiloach J, Fass R (yield); Raetz CRH (cell dry-weight range), as characterised in a mechanistic microbial-symbiosis modelling paper',
+      ti:'Growing E. coli to high cell density — a historical perspective on method development (yield estimate); Biosynthesis and function of lipid A (cell-mass range, as cited secondarily)',
+      jo:'Biotechnol. Adv. 2005 (yield) — full primary citation not yet independently verified',
+      doi:'N/A — pending independent verification'
+    },
+    links:[
+      {lb:'Secondary source (arXiv)',url:'https://arxiv.org/pdf/1908.02316'}
+    ],
+    math:'Y_x/s = 0.5 g biomass / g glucose (aerobic)\nmass/cell ≈ 100–1000 fg = 1e-10–1e-9 mg\n\ncells/mg = Y_x/s ÷ (mass/cell)\n  @1000fg: 0.5/1e-9 = 5×10⁸ cells/mg\n  @100fg:  0.5/1e-10 = 5×10⁹ cells/mg\n\nY_S used = 1×10⁹ cells/mg (order-of-magnitude midpoint)\nPrevious placeholder was 1×10¹⁰ — ~10-20× too high\nagainst this range.',
+    color:'#1D9E75'
+  },
+  {
+    sym:'μ_hi', name:'Mutagenic-phenotype mutation probability', val:'~1,400 × μ₀ (order-of-magnitude)',
+    tags:['Mutation'], ref:'Cirz & Romesberg, 2006, AAC',
+    src:'Table 3 — postexposure mutation rates: MG1655 (wild-type, mixed population) vs lexA(S119A) (SOS-incompetent, cannot enter mutagenic phenotype at all)',
+    cite:{
+      au:'Cirz RT, Romesberg FE',
+      ti:'Induction and Inhibition of Ciprofloxacin Resistance-Conferring Mutations in Hypermutator Bacteria',
+      jo:'Antimicrobial Agents and Chemotherapy · 2006 · 50(1):220–225',
+      doi:'10.1128/AAC.50.1.220-225.2006'
+    },
+    links:[
+      {lb:'PMC',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC1346780/'},
+      {lb:'DOI',url:'https://doi.org/10.1128/AAC.50.1.220-225.2006'}
+    ],
+    math:'MG1655 (WT) postexposure rate  = 1550 ×10⁻⁸ /viable cell/day\nlexA(S119A) rate (≈ μ₀ proxy)   =   11 ×10⁻⁸ /viable cell/day\n\nWT rate is the population mixture:\n  m_eff = (1−φ)·μ₀ + φ·μ_hi\n  φ ≈ 0.10  (gambler fraction, Frontiers 2020 review)\n\n1550 = 0.9×11 + 0.1×μ_hi\nμ_hi ≈ 15,400 (×10⁻⁸ units) ≈ 1,400 × μ₀(measured)\n\nSensitivity: μ_hi/μ₀ ranges ~700–2,800× for φ = 0.20–0.05\n\nApplied to project μ₀ = 7.8×10⁻⁷/h:\n  μ_hi ≈ 1,400 × 7.8×10⁻⁷ ≈ 1.1×10⁻³ /h\nPrevious placeholder was 100×μ₀ — likely ~1 order\nof magnitude too low.',
+    color:'#7F77DD'
+  },
+  {
+    sym:'a_φ', name:'Mutagenic-phenotype induction rate', val:'2.0 h⁻¹',
+    tags:['Mutation'], ref:'Friedman et al., 2005, PLOS Biology  ×  ciprofloxacin SOS-timing study',
+    src:'Single-cell recA/lexA promoter activity peaks ~30 min post-UV; independently, SOS response in Salmonella rises over ~20 min under sub-MIC ciprofloxacin',
+    cite:{
+      au:'Friedman N, Vardi S, Ronen M, Alon U, Stavans J',
+      ti:'Precise Temporal Modulation in the Response of the SOS DNA Repair Network in Individual Bacteria',
+      jo:'PLOS Biology · 2005',
+      doi:'10.1371/journal.pbio.0030238'
+    },
+    links:[
+      {lb:'PLOS Biology',url:'https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.0030238'}
+    ],
+    math:'τ (rise to near-peak) ≈ 20–30 min = 0.33–0.5 h\na_φ ≈ 1/τ ≈ 2–3 /h\n\nvalue used: a_φ = 2.0 /h (lower/conservative end)\nPrevious placeholder was 1.0/h — same order of\nmagnitude, revised up given real induction timescale.',
+    color:'#7F77DD'
+  },
+  {
+    sym:'b_φ', name:'Mutagenic-phenotype relaxation rate', val:'ln(2)×6 ≈ 4.16 h⁻¹',
+    tags:['Mutation'], ref:'"Reversibility of SOS-associated division inhibition in E. coli" (PubMed)',
+    src:'In vivo half-life of SulA (SOS-controlled division-inhibition effector) = 10 min in a lon⁺ (wild-type) strain; 170 min in a lon-deficient mutant',
+    cite:{
+      au:'Author list not independently re-verified — cited via PubMed record',
+      ti:'Reversibility of SOS-associated division inhibition in Escherichia coli',
+      jo:'(journal/year pending independent verification)',
+      doi:'PMID 3011740'
+    },
+    links:[
+      {lb:'PubMed',url:'https://pubmed.ncbi.nlm.nih.gov/3011740/'}
+    ],
+    math:'t_half = 10 min = 1/6 h  (lon⁺, wild-type degradation)\nb_φ = ln(2) / t_half = ln(2) × 6 ≈ 4.159 /h\n\nPrevious placeholder assumed a ~4h half-life\n(b_φ ≈ 0.173/h) — this real measurement is ~24×\nfaster. Caveat: SulA is one specific downstream SOS\neffector; true mutagenic-phenotype persistence\n(Pol II/IV/V turnover) may differ.',
+    color:'#7F77DD'
+  },
+  {
+    sym:'c_half', name:'SOS induction half-point', val:'0.8 × mic_S',
+    tags:['Mutation','PD'], ref:'Chevereau et al., 2015, PLOS Biology (S1 Data / Fig S5)',
+    src:'lexA-GFP reporter fold-induction vs ciprofloxacin concentration; growth-rate axis converted to concentration via the paper\'s own Table 1 Hill fit (IC₅₀=5.5 ng/mL, n=3.1), then Hill-fit to the rescaled induction curve',
+    cite:{
+      au:'Chevereau G, Dravecká M, Batur T, Guvenek A, Ayhan DH, Toprak E, Bollenbach T',
+      ti:'Quantifying the Determinants of Evolutionary Dynamics Leading to Drug Resistance',
+      jo:'PLOS Biology · 2015 · 13(11):e1002299',
+      doi:'10.1371/journal.pbio.1002299'
+    },
+    links:[
+      {lb:'PLOS Biology',url:'https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002299'}
+    ],
+    math:'c_half(lexA) / IC50_growth = 0.82  (fit R²=0.987)\nRange across 4 SOS reporters (lexA,recA,polB,recN):\n  0.51 – 0.84\n\nvalue used: c_half = 0.8 × mic_S  (lexA reporter,\nmost conceptually apt — directly reflects LexA\nderepression, the mechanism φ tracks)\n\nCaveat: fit is to ciprofloxacin, not meropenem;\nratio-to-MIC assumed transferable across drug class.',
+    color:'#7F77DD'
+  },
+  {
+    sym:'q', name:'SOS induction Hill steepness', val:'4.0',
+    tags:['Mutation','PD'], ref:'Chevereau et al., 2015 (same source as c_half)',
+    src:'Hill-fit steepness from lexA reporter (q=3.96, R²=0.987); range 3.45–3.97 across all 4 reporters',
+    cite:{
+      au:'Chevereau G, Dravecká M, Batur T, Guvenek A, Ayhan DH, Toprak E, Bollenbach T',
+      ti:'Quantifying the Determinants of Evolutionary Dynamics Leading to Drug Resistance',
+      jo:'PLOS Biology · 2015 · 13(11):e1002299',
+      doi:'10.1371/journal.pbio.1002299'
+    },
+    links:[
+      {lb:'PLOS Biology',url:'https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002299'}
+    ],
+    math:'Fitted q per reporter (all R² > 0.98):\n  lexA=3.96  recA=3.57  polB=3.97  recN=3.45\n\nvalue used: q_hill = 4.0 (lexA-based, rounded)\nPrevious placeholder was 1.1 (reused κ_S) — real\nSOS induction switches on far more sharply than\nthat assumed.',
+    color:'#7F77DD'
   },
 ];
 // ─────────────────────────────────────────────────────────────────────────────
